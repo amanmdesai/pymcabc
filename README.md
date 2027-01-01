@@ -18,7 +18,7 @@ Aman Desai
 Monte Carlo Event Generator for the ABC theory
 
 ## Installation
-Requires Python 3.11 or newer.
+Requires Python 3.12 or newer.
 ```bash
 pip install pymcabc
 ```
