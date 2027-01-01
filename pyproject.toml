@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pymcabc"
-version = "1.1"
+version = "1.2"
 description = "Monte Carlo Event Generator for the ABC theory"
 readme = "README.md"
 license = "MIT"
