@@ -18,8 +18,22 @@ Aman Desai
 Monte Carlo Event Generator for the ABC theory
 
 ## Installation
+Requires Python 3.12 or newer.
 ```bash
 pip install pymcabc
+```
+
+Latest development version:
+```bash
+pip install git+https://github.com/amanmdesai/pymcabc
+```
+
+From a clone, for development:
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -e ".[test]"
+pytest tests/
 ```
 
 ## Physics

@@ -95,6 +95,7 @@ class DefineProcess:
         self.identify_mediator()
         self.identify_decay()
         self._ECM()
+        self._check_pole()
         self.final_momenta()
         self._lambda_store()
         self._bw()
@@ -173,6 +174,17 @@ class DefineProcess:
         with open("library.json", "w") as f:
             json.dump(self.library, f)
     
+    def _check_pole(self):
+        if (
+            self.library["process_type"][0] == "st"
+            and self.library["channel"][0] != "s"
+            and abs(self.E1 - self.E2) >= self.library["mx"][0]
+        ):
+            raise Exception(
+                "Exchanged particle goes on shell and the cross section diverges: "
+                "increase pi or use channel='s'"
+            )
+
     def ECM(self):
         print(
               "\n",
@@ -213,7 +225,9 @@ class DefineProcess:
             self.library["mx"].append(self.mA)
             self.library["mediator"].append("A")
         else:
-            return None
+            raise Exception(
+                "Process " + self.library["process"][0] + " is not supported"
+            )
         with open("library.json", "w") as f:
             json.dump(self.library, f)
         return None
@@ -229,7 +243,7 @@ class DefineProcess:
         return p_f
 
     def _bw(self):
-        if self.library["mx"][0] == min(self.mA, self.mB, self.mC) or self.library["mx"][0]==0:
+        if 2 * self.library["mx"][0] <= self.mA + self.mB + self.mC:
             _bw = 0.0
         else:
             deno  = 8*math.pi*(self.library["mx"][0])**2

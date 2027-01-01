@@ -91,12 +91,13 @@ class CrossSection:
         #self.p_f = pymcabc.constants._lambda(self.Ecm, self.m3, self.m4)
 
     def dsigma_st(self, costh):
+        # the "t" exchange of X Y > X Y carries p1 - p4: ABC has no X X vertex
         if self.channel == "s":
             ME = MatrixElement().s_channel()
         elif self.channel == "t":
-            ME = MatrixElement().t_channel(costh, self.p_f)
+            ME = MatrixElement().u_channel(costh, self.p_f)
         else:
-            ME = MatrixElement().s_channel() + MatrixElement().t_channel(costh, self.p_f)
+            ME = MatrixElement().s_channel() + MatrixElement().u_channel(costh, self.p_f)
         ME = abs(ME)
         dsigma_st = 1 / ((self.Ecm*8  * math.pi) ** 2)
         dsigma_st = dsigma_st * abs(self.p_f / self.p_i) * ME**2
@@ -143,9 +144,9 @@ class CrossSection:
             w_square += w_i * w_i
         with open("library.json", "r") as f:
             library = json.load(f)
-        library["w_max"].append(w_max)
-        library["w_square"].append(w_square)
-        library["w_sum"].append(w_sum)
+        library["w_max"] = [w_max]
+        library["w_square"] = [w_square]
+        library["w_sum"] = [w_sum]
         with open("library.json", "w") as f:
             json.dump(library, f)
         return None

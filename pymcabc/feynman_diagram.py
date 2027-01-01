@@ -18,7 +18,7 @@ class FeynmanDiagram:
         channel = library["channel"][0]
 
         decay_process = library["decay_process"]
-        if decay_process !="NaN":
+        if decay_process[0] != "NaN":
             decay_process = decay_process[0].replace(">","")
             self.decay_process = decay_process.split()
             self.decay()
@@ -26,25 +26,16 @@ class FeynmanDiagram:
         process = process[0].replace(">", mediator)
         self.process = process.split()
 
-        if channel == "none":
-            for p in library["process_type"][0]:
-                if p == "s":
-                    self.s_chan()
-                elif p == "t":
-                    self.t_chan()
-                elif p == "u":
-                    self.u_chan()
-                else:
-                    return 0
-        elif channel =="s":
-            self.s_chan()
-        elif channel == "t":
-            self.t_chan()
-        elif channel == "u":
-            self.u_chan()
-        else:
-            print("Possible channels: s, t, and u")
-            return 0
+        process_type = library["process_type"][0]
+        for p in process_type if channel == "none" else channel:
+            if p == "s":
+                self.s_chan()
+            elif p == "t" and process_type == "st":
+                self.u_chan("tchan.pdf")
+            elif p == "t":
+                self.t_chan()
+            elif p == "u":
+                self.u_chan()
 
     def s_chan(self):
         fig = plt.figure(figsize=(5.0, 5.0))
@@ -72,6 +63,7 @@ class FeynmanDiagram:
 
         diagram.plot()
         plt.savefig("schan.pdf")
+        plt.close(fig)
 
     def t_chan(self):
         fig = plt.figure(figsize=(5.0, 5.0))
@@ -99,8 +91,9 @@ class FeynmanDiagram:
 
         diagram.plot()
         plt.savefig("tchan.pdf")
+        plt.close(fig)
 
-    def u_chan(self):
+    def u_chan(self, filename="uchan.pdf"):
         fig = plt.figure(figsize=(5.0, 5.0))
         ax = fig.add_axes([0, 0, 1, 1], frameon=False)
 
@@ -121,11 +114,12 @@ class FeynmanDiagram:
         a.text(self.process[0], fontsize=20, t=0.1, y=0.1)
         b.text(self.process[1], fontsize=20, t=0.1, y=-0.1)
         c.text(self.process[2], fontsize=20)  # ,y=.1)
-        d.text(self.process[3], fontsize=20, t=-0.1, y=-0.1)
-        e.text(self.process[4], fontsize=20, t=-0.1, y=0.1)
+        d.text(self.process[4], fontsize=20, t=-0.1, y=-0.1)
+        e.text(self.process[3], fontsize=20, t=-0.1, y=0.1)
 
         diagram.plot()
-        plt.savefig("uchan.pdf")
+        plt.savefig(filename)
+        plt.close(fig)
 
     def decay(self):
         fig = plt.figure(figsize=(5.,5.))
@@ -146,3 +140,4 @@ class FeynmanDiagram:
 
         diagram.plot()
         plt.savefig('decay.pdf')
+        plt.close(fig)

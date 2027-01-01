@@ -18,7 +18,7 @@ def test_identify_tu():
 
 
 def test_identify_st():
-    pymcabc.DefineProcess("A B > A B", mA=4, mB=10, mC=1, pi=30)
+    pymcabc.DefineProcess("A B > A B", mA=4, mB=10, mC=1, pi=50)
     with open("library.json", "r") as f:
         library = json.load(f)
     assert library["m1"][0] == 4
@@ -26,7 +26,7 @@ def test_identify_st():
     assert library["m3"][0] == 4
     assert library["m4"][0] == 10
     assert library["mx"][0] == 1
-    assert library["pi"][0] == 30
+    assert library["pi"][0] == 50
     library["process_type"][0] == "st"
 
 
