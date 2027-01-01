@@ -95,6 +95,7 @@ class DefineProcess:
         self.identify_mediator()
         self.identify_decay()
         self._ECM()
+        self._check_pole()
         self.final_momenta()
         self._lambda_store()
         self._bw()
@@ -173,6 +174,17 @@ class DefineProcess:
         with open("library.json", "w") as f:
             json.dump(self.library, f)
     
+    def _check_pole(self):
+        if (
+            self.library["process_type"][0] == "st"
+            and self.library["channel"][0] != "s"
+            and abs(self.E1 - self.E2) >= self.library["mx"][0]
+        ):
+            raise Exception(
+                "Exchanged particle goes on shell and the cross section diverges: "
+                "increase pi or use channel='s'"
+            )
+
     def ECM(self):
         print(
               "\n",

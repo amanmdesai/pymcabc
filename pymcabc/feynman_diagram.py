@@ -30,6 +30,8 @@ class FeynmanDiagram:
         for p in process_type if channel == "none" else channel:
             if p == "s":
                 self.s_chan()
+            elif p == "t" and process_type == "st":
+                self.u_chan("tchan.pdf")
             elif p == "t":
                 self.t_chan()
             elif p == "u":
@@ -91,7 +93,7 @@ class FeynmanDiagram:
         plt.savefig("tchan.pdf")
         plt.close(fig)
 
-    def u_chan(self):
+    def u_chan(self, filename="uchan.pdf"):
         fig = plt.figure(figsize=(5.0, 5.0))
         ax = fig.add_axes([0, 0, 1, 1], frameon=False)
 
@@ -112,11 +114,11 @@ class FeynmanDiagram:
         a.text(self.process[0], fontsize=20, t=0.1, y=0.1)
         b.text(self.process[1], fontsize=20, t=0.1, y=-0.1)
         c.text(self.process[2], fontsize=20)  # ,y=.1)
-        d.text(self.process[3], fontsize=20, t=-0.1, y=-0.1)
-        e.text(self.process[4], fontsize=20, t=-0.1, y=0.1)
+        d.text(self.process[4], fontsize=20, t=-0.1, y=-0.1)
+        e.text(self.process[3], fontsize=20, t=-0.1, y=0.1)
 
         diagram.plot()
-        plt.savefig("uchan.pdf")
+        plt.savefig(filename)
         plt.close(fig)
 
     def decay(self):

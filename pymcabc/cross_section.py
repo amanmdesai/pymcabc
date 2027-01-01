@@ -91,12 +91,13 @@ class CrossSection:
         #self.p_f = pymcabc.constants._lambda(self.Ecm, self.m3, self.m4)
 
     def dsigma_st(self, costh):
+        # the "t" exchange of X Y > X Y carries p1 - p4: ABC has no X X vertex
         if self.channel == "s":
             ME = MatrixElement().s_channel()
         elif self.channel == "t":
-            ME = MatrixElement().t_channel(costh, self.p_f)
+            ME = MatrixElement().u_channel(costh, self.p_f)
         else:
-            ME = MatrixElement().s_channel() + MatrixElement().t_channel(costh, self.p_f)
+            ME = MatrixElement().s_channel() + MatrixElement().u_channel(costh, self.p_f)
         ME = abs(ME)
         dsigma_st = 1 / ((self.Ecm*8  * math.pi) ** 2)
         dsigma_st = dsigma_st * abs(self.p_f / self.p_i) * ME**2
