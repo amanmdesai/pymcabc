@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pymcabc"
+version = "1.1"
+description = "Monte Carlo Event Generator for the ABC theory"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Aman Desai", email = "amanmukeshdesai@gmail.com" }]
+maintainers = [{ name = "Aman Desai", email = "amanmukeshdesai@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = ["numpy", "uproot", "matplotlib", "feynman", "pandas"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Operating System :: Unix",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov"]
+
+[project.urls]
+Homepage = "https://github.com/amanmdesai/pymcabc"
+Issues = "https://github.com/amanmdesai/pymcabc/issues"
+
+[tool.setuptools]
+packages = ["pymcabc"]
