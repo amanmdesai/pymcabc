@@ -72,11 +72,10 @@ class Particle:
                 x[i] = (
                     self.E[i] ** 2 - self.px[i] ** 2 - self.py[i] ** 2 - self.pz[i] ** 2
                 )
-                print(x[i])
                 if x[i] < 0:
                     x[i] = 0
                 else:
-                    x[i] = math.sqrt(x)
+                    x[i] = math.sqrt(x[i])
         return x
 
     def set4momenta(self, new_E, new_px, new_py, new_pz):

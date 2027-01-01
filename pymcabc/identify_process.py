@@ -213,7 +213,9 @@ class DefineProcess:
             self.library["mx"].append(self.mA)
             self.library["mediator"].append("A")
         else:
-            return None
+            raise Exception(
+                "Process " + self.library["process"][0] + " is not supported"
+            )
         with open("library.json", "w") as f:
             json.dump(self.library, f)
         return None
@@ -229,7 +231,7 @@ class DefineProcess:
         return p_f
 
     def _bw(self):
-        if self.library["mx"][0] == min(self.mA, self.mB, self.mC) or self.library["mx"][0]==0:
+        if 2 * self.library["mx"][0] <= self.mA + self.mB + self.mC:
             _bw = 0.0
         else:
             deno  = 8*math.pi*(self.library["mx"][0])**2

@@ -143,9 +143,9 @@ class CrossSection:
             w_square += w_i * w_i
         with open("library.json", "r") as f:
             library = json.load(f)
-        library["w_max"].append(w_max)
-        library["w_square"].append(w_square)
-        library["w_sum"].append(w_sum)
+        library["w_max"] = [w_max]
+        library["w_square"] = [w_square]
+        library["w_sum"] = [w_sum]
         with open("library.json", "w") as f:
             json.dump(library, f)
         return None
